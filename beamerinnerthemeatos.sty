@@ -1,0 +1,42 @@
+\ProvidesPackage{beamerinnerthemeatos}
+\mode<presentation>
+
+\RequirePackage{etoolbox}
+\RequirePackage[skins]{tcolorbox}
+
+\setbeamertemplate{itemize item}{\raisebox{0.12ex}{\textcolor{terra}{\vrule width 0.32em height 0.32em depth 0pt}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.12ex}{\textcolor{navy}{\vrule width 0.24em height 0.24em depth 0pt}}}
+\setbeamertemplate{enumerate item}{\textcolor{terra}{\sffamily\bfseries\insertenumlabel}}
+\setbeamertemplate{enumerate subitem}{\textcolor{navy}{\sffamily\bfseries\insertenumlabel.\insertsubenumlabel}}
+\addtobeamertemplate{itemize/enumerate body begin}{\setlength{\itemsep}{0.28em}}{}
+
+\newcommand{\rotulo}[2][terra]{{\color{#1}\sffamily\bfseries\scriptsize\addfontfeatures{LetterSpace=14}#2}}
+\newcommand{\fonte}[1]{{\sffamily\scriptsize\color{mute}\addfontfeatures{LetterSpace=6}#1}}
+
+\newcommand{\rotulodefinicao}{DEFINIÇÃO}
+\newcommand{\rotuloteorema}{TEOREMA}
+
+\tcbset{caixa/.style={enhanced,sharp corners,boxrule=0pt,frame hidden,
+  left=10pt,right=9pt,top=6pt,bottom=6pt,
+  fontupper=\normalsize,beforeafter skip=5pt}}
+
+\newtcolorbox{definicao}[1][]{caixa,colback=tint,borderline west={2.4pt}{0pt}{navy},
+  before upper={\rotulo[navy]{\rotulodefinicao}\ifstrempty{#1}{}{\ \,{\small\itshape #1}}\par\vspace{3pt}}}
+
+\newtcolorbox{teorema}[1][]{caixa,colback=terratint,borderline west={2.4pt}{0pt}{terra},
+  before upper={\rotulo[terra]{\rotuloteorema}\ifstrempty{#1}{}{\ \,{\small\itshape #1}}\par\vspace{3pt}}}
+
+\newtcolorbox{destaque}[1][]{caixa,colback=terratint,borderline west={2.4pt}{0pt}{terra},
+  before upper={\ifstrempty{#1}{}{\rotulo[terra]{#1}\par\vspace{3pt}}}}
+
+\newtcolorbox{ideia}[1][IDEIA]{caixa,colback=paper,colframe=hair,frame hidden,
+  borderline west={0.6pt}{0pt}{hair},borderline north={0.6pt}{0pt}{hair},
+  borderline south={0.6pt}{0pt}{hair},borderline east={0.6pt}{0pt}{hair},
+  before upper={\rotulo[mute]{#1}\par\vspace{3pt}}}
+
+\newtcolorbox{citacao}[1]{enhanced,sharp corners,boxrule=0pt,frame hidden,colback=paper,
+  borderline west={1.2pt}{0pt}{terra},left=14pt,right=4pt,top=2pt,bottom=2pt,
+  fontupper=\itshape\normalsize,
+  after upper={\par\vspace{5pt}{\upshape\fonte{#1}}}}
+
+\mode<all>

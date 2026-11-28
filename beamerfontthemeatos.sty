@@ -1,0 +1,25 @@
+\ProvidesPackage{beamerfontthemeatos}
+\mode<presentation>
+
+\RequirePackage{amsmath}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.93]
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+\setmathfont{XITS Math}
+\setmathfont{TeX Gyre Pagella Math}[range={\aleph,frak}]
+\setmathfont{Garamond-Math}[range={\in,\notin}]
+
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+
+\RequirePackage{microtype}
+\RequirePackage{relsize}
+
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\small}
+
+\mode<all>

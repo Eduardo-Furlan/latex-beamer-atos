@@ -1,0 +1,129 @@
+\ProvidesPackage{beamerouterthemeatos}
+\mode<presentation>
+
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+
+\setbeamersize{text margin left=2.0cm,text margin right=1.0cm}
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\totalatos}{7}
+\newcommand{\atonum}{-1}
+\newcommand{\atoromano}{}
+\newcommand{\atonome}{}
+
+\gdef\atos@tipo{}
+\gdef\atos@curso{}
+\gdef\atos@orientador{}
+\newcommand{\tipotrabalho}[1]{\gdef\atos@tipo{#1}}
+\newcommand{\curso}[1]{\gdef\atos@curso{#1}}
+\newcommand{\orientador}[1]{\gdef\atos@orientador{#1}}
+
+\newcommand{\ato}[3]{%
+  \gdef\atonum{#1}\gdef\atoromano{#2}\gdef\atonome{#3}%
+  \ifnum#1>0
+    \gdef\atonum{-1}%
+    \begin{frame}[plain]
+      \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=center,align=center,text width=12.5cm,inner sep=0] at (current page.center)
+          {{\fontsize{100}{60}\selectfont\color{terra} #2\par}
+           \vspace{12pt}
+           {\bfseries\fontsize{22}{26}\selectfont\color{ink} #3\par}};
+      \end{tikzpicture}
+    \end{frame}
+    \gdef\atonum{#1}%
+  \fi}
+
+\newcommand{\semato}{\ato{-1}{}{}}
+
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \ifnum\atonum>-1
+      \draw[hair,line width=0.5pt]
+        ([xshift=1.45cm]current page.north west) -- ([xshift=1.45cm]current page.south west);
+      \node[anchor=north,text=terra,font=\fontsize{21}{21}\selectfont\itshape]
+        at ([xshift=0.72cm,yshift=-0.5cm]current page.north west) {\atoromano};
+      \node[anchor=west,rotate=-90,text=mute,font=\sffamily\tiny\addfontfeatures{LetterSpace=16}]
+        at ([xshift=0.72cm,yshift=-1.55cm]current page.north west) {\MakeUppercase{\atonome}};
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\progresso}{%
+  \begin{tikzpicture}[baseline=0pt]
+    \foreach \i in {1,...,\totalatos}{
+      \ifnum\i<\atonum
+        \fill[navy] (\i*0.27,0) rectangle +(0.15,0.15);
+      \else
+        \ifnum\i=\atonum
+          \fill[terra] (\i*0.27,0) rectangle +(0.15,0.15);
+        \else
+          \draw[mute,line width=0.4pt] (\i*0.27,0) rectangle +(0.15,0.15);
+        \fi
+      \fi}
+  \end{tikzpicture}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip 0.20cm
+  \hbox to \textwidth{%
+    \rotulo{\ifnum\atonum>0 PARTE \atoromano\ \,·\, \MakeUppercase{\atonome}\else\MakeUppercase{\atonome}\fi}%
+    \hfill\ifnum\atonum>0\progresso\fi}%
+  \vskip -0.02cm
+  {\usebeamerfont{frametitle}\color{ink}\insertframetitle\par}
+  \vskip 0.03cm
+  \hbox to \textwidth{\color{hair}\vrule width \textwidth height 0.5pt depth 0pt}
+  \vskip -0.25cm}
+
+\setbeamertemplate{footline}{%
+  \ifnum\atonum>-1
+    \leavevmode\hbox to \paperwidth{%
+      \hspace*{2.0cm}\fonte{\MakeUppercase{\insertshorttitle}}\hfill
+      {\sffamily\scriptsize\color{ink}\insertframenumber}%
+      {\sffamily\scriptsize\color{mute}\,/\,\inserttotalframenumber}\hspace*{1.0cm}}
+    \vskip 0.30cm
+  \fi}
+
+\newcommand{\atos@barra}{%
+  \fill[terra] ([xshift=1.0cm,yshift=-1.2cm]current page.north west) rectangle
+    ([xshift=1.12cm,yshift=1.2cm]current page.south west);}
+
+\newcommand{\capa}{%
+  \semato
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \atos@barra
+      \node[anchor=north west,text width=10cm,inner sep=0] at
+        ([xshift=1.55cm,yshift=-1.25cm]current page.north west)
+        {\ifdefempty{\atos@tipo}{}{\rotulo{\MakeUppercase{\atos@tipo}}\\[1pt]}%
+         \ifdefempty{\atos@curso}{}{\fonte{\MakeUppercase{\atos@curso}}}};
+      \node[anchor=north west,text width=11cm,inner sep=0] at
+        ([xshift=1.55cm,yshift=-2.3cm]current page.north west)
+        {{\bfseries\fontsize{32}{35}\selectfont\color{ink}\inserttitle\par}
+         \vspace{10pt}
+         {\large\itshape\color{navy}\insertsubtitle\par}};
+      \node[anchor=south west,text width=10cm,inner sep=0] at
+        ([xshift=1.55cm,yshift=1.15cm]current page.south west)
+        {{\large\bfseries\insertauthor}\\[3pt]
+         \ifdefempty{\atos@orientador}{}{{\small\atos@orientador}\\[6pt]}%
+         \fonte{\insertinstitute\ \textperiodcentered\ \insertdate}};
+    \end{tikzpicture}
+  \end{frame}}
+
+\newcommand{\fechamento}[4]{%
+  \semato
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \atos@barra
+      \node[anchor=west,text width=11.5cm,inner sep=0] at
+        ([xshift=1.55cm,yshift=-3.6cm]current page.north west)
+        {{\fontsize{30}{34}\selectfont\itshape\color{ink} #1\par}
+         \vspace{8pt}
+         {\fontsize{30}{34}\selectfont\bfseries\color{terra} #2\par}};
+      \node[anchor=south west,text width=9cm,inner sep=0] at
+        ([xshift=1.55cm,yshift=1.15cm]current page.south west)
+        {{\large\bfseries #3}\\[3pt]
+         {\small #4}};
+    \end{tikzpicture}
+  \end{frame}}
+
+\mode<all>

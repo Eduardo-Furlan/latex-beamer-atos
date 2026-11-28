@@ -1,0 +1,292 @@
+% !TEX program = lualatex
+\documentclass[aspectratio=169,10pt,t]{beamer}
+
+\usepackage[brazilian]{babel}
+\usetheme{atos}
+
+\renewcommand{\totalatos}{4}
+\AtBeginEnvironment{verbatim}{\footnotesize}
+\newcommand{\cmd}[1]{{\ttfamily\textbackslash #1}}
+
+\title[Template Atos]{Template Atos\\ para Beamer}
+\subtitle{Um tutorial de uso}
+\author{Seu Nome}
+\institute{Sua Instituição}
+\date{2026}
+\tipotrabalho{Tutorial}
+\curso{Apresentações organizadas em atos}
+\orientador{Orientador: Prof.\ Dr.\ Nome do Orientador}
+
+\hypersetup{pdftitle={Template Atos},pdfauthor={Seu Nome}}
+
+\begin{document}
+
+\capa
+
+\ato{0}{\(\aleph_0\)}{Roteiro}
+\begin{frame}{Roteiro do tutorial}
+  \begin{ideia}[OBJETIVO]
+    \large\itshape Montar uma apresentação completa com o template, do preâmbulo ao encerramento.
+  \end{ideia}
+  \vspace{0.2cm}
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabular}{@{}r@{\hspace{1em}}l@{\hspace{1.2em}}l@{}}
+    \textcolor{terra}{\itshape\large \(\aleph_1\)} & \textbf{Instalação}     & {\small\color{mute} arquivos, fontes e compilação}              \\
+    \textcolor{terra}{\itshape\large \(\aleph_2\)} & \textbf{Estrutura}      & {\small\color{mute} capa, atos e títulos de quadro}             \\
+    \textcolor{terra}{\itshape\large \(\aleph_3\)} & \textbf{Blocos}         & {\small\color{mute} caixas, rótulos, listas e colunas}          \\
+    \textcolor{terra}{\itshape\large \(\aleph_4\)} & \textbf{Personalização} & {\small\color{mute} cores, fontes, textos fixos e encerramento}
+  \end{tabular}
+\end{frame}
+
+\ato{1}{\(\aleph_1\)}{Instalação}
+
+\begin{frame}{Estrutura de arquivos}
+  O template é dividido em um arquivo de conteúdo e cinco arquivos de configuração.
+  \vspace{0.3cm}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+    \texttt{main.tex}                 & {\small\color{mute} o conteúdo da apresentação}            \\
+    \texttt{beamerthemeatos.sty}      & {\small\color{mute} carrega as quatro partes abaixo}       \\
+    \texttt{beamercolorthemeatos.sty} & {\small\color{mute} paleta de cores}                       \\
+    \texttt{beamerfontthemeatos.sty}  & {\small\color{mute} fontes de texto e de matemática}       \\
+    \texttt{beamerinnerthemeatos.sty} & {\small\color{mute} listas, rótulos e caixas}              \\
+    \texttt{beamerouterthemeatos.sty} & {\small\color{mute} capa, atos, título de quadro e rodapé}
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Carregando o tema}
+  Coloque os cinco arquivos \texttt{.sty} na pasta do documento (ou no \texttt{texmf} local) e carregue o tema depois do \texttt{babel}.
+  \vspace{0.3cm}
+  \begin{verbatim}
+\documentclass[aspectratio=169,10pt,t]{beamer}
+\usepackage[brazilian]{babel}
+\usetheme{atos}
+\end{verbatim}
+  \vspace{0.2cm}
+  O tema foi desenhado para \texttt{aspectratio=169} e alinhamento ao topo (\texttt{t}).
+\end{frame}
+
+\begin{frame}[fragile]{Compilação e fontes}
+  O tema usa \texttt{fontspec}, \texttt{unicode-math} e figuras TikZ com \texttt{remember picture}. Compile com LuaLaTeX, \alert{duas vezes}:
+  \vspace{0.2cm}
+  \begin{verbatim}
+lualatex main.tex && lualatex main.tex
+\end{verbatim}
+  \vspace{0.2cm}
+  Fontes necessárias, todas distribuídas com o TeX Live:
+  \begin{itemize}
+    \item TeX Gyre Pagella, TeX Gyre Heros e TeX Gyre Cursor;
+    \item XITS Math, TeX Gyre Pagella Math e Garamond-Math.
+  \end{itemize}
+\end{frame}
+
+\ato{2}{\(\aleph_2\)}{Estrutura}
+
+\begin{frame}[fragile]{Metadados e capa}
+  Defina os metadados no preâmbulo e chame \verb|\capa| no início do documento.
+  \vspace{0.2cm}
+  \begin{verbatim}
+\title[Título curto]{Título\\ completo}
+\subtitle{Subtítulo em itálico}
+\author{Nome}
+\institute{Instituição}
+\date{2026}
+\tipotrabalho{Trabalho de conclusão de curso}
+\curso{Licenciatura em Matemática}
+\orientador{Orientador: Prof.\ Dr.\ Nome}
+
+\begin{document}
+\capa
+\end{verbatim}
+  \vspace{0.1cm}
+  \small O título curto aparece no rodapé. \verb|\tipotrabalho|, \verb|\curso| e \verb|\orientador| são opcionais.
+\end{frame}
+
+\begin{frame}[fragile]{Atos}
+  Um \emph{ato} é uma parte da apresentação, com barra lateral, indicador de progresso e quadro divisor.
+  \vspace{0.2cm}
+  \begin{verbatim}
+\ato{1}{\(\aleph_1\)}{Nome do ato}
+\ato{0}{\(\aleph_0\)}{Roteiro}
+\semato
+\renewcommand{\totalatos}{7}
+\end{verbatim}
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item \verb|\ato{n}{símbolo}{nome}|, com \(n\ge 1\): quadro divisor, barra lateral e progresso. O símbolo pode ser qualquer texto ou fórmula.
+    \item \verb|\ato{0}{...}{...}|: barra lateral sem divisor nem progresso (roteiro, referências).
+    \item \verb|\semato|: remove a decoração (capa e encerramento).
+    \item \verb|\totalatos|: número de quadrados do indicador de progresso.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Título de quadro}
+  O título de cada quadro é montado automaticamente. Repare no topo deste quadro:
+  \begin{itemize}
+    \item à esquerda, o \emph{rótulo} com o numeral e o nome do ato atual;
+    \item à direita, os quadrados de progresso: atos passados em azul, o atual em terracota e os futuros apenas contornados;
+    \item abaixo, o título passado em \cmd{begin}\{frame\}\{Título\}, seguido de um fio.
+  \end{itemize}
+  \vspace{0.2cm}
+  O rodapé mostra o título curto da apresentação e a numeração \emph{atual / total} dos quadros.
+\end{frame}
+
+\ato{3}{\(\aleph_3\)}{Blocos}
+
+\begin{frame}{Definição e teorema}
+  \begin{definicao}[Enumerável]
+    Um conjunto \(A\) é \emph{enumerável} se existe uma bijeção \(f\colon \mathbb{N}\to A\).
+  \end{definicao}
+  \begin{teorema}[Cantor]
+    Para todo conjunto \(X\), vale \(\lvert X\rvert<\lvert\mathcal{P}(X)\rvert\).
+  \end{teorema}
+  O argumento opcional entre colchetes aparece em itálico ao lado do rótulo.
+\end{frame}
+
+\begin{frame}{Destaque, ideia e citação}
+  \begin{destaque}[CONCLUSÃO]
+    Use o destaque para o ponto que o público deve levar do quadro.
+  \end{destaque}
+  \begin{ideia}[CURIOSIDADE]
+    A caixa de ideia é discreta: fundo claro e contorno fino, para comentários laterais.
+  \end{ideia}
+  \begin{citacao}{HILBERT, 1926}
+    Ninguém nos expulsará do paraíso que Cantor criou para nós.
+  \end{citacao}
+\end{frame}
+
+\begin{frame}[fragile]{Código das caixas}
+  \begin{verbatim}
+\begin{definicao}[Título opcional]  ...  \end{definicao}
+\begin{teorema}[Título opcional]    ...  \end{teorema}
+\begin{destaque}[RÓTULO]            ...  \end{destaque}
+\begin{ideia}[RÓTULO]               ...  \end{ideia}
+\begin{citacao}{FONTE}              ...  \end{citacao}
+\end{verbatim}
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item \texttt{destaque} sem argumento produz uma caixa sem rótulo.
+    \item \texttt{ideia} usa o rótulo \textsc{ideia} se nenhum for dado.
+    \item \texttt{citacao} exige a fonte, escrita em maiúsculas por convenção.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Rótulos e fontes}
+  \rotulo{RÓTULO PADRÃO}\quad\rotulo[navy]{RÓTULO AZUL}\quad\rotulo[mute]{RÓTULO CINZA}\par
+  \vspace{4pt}
+  \fonte{TEXTO DE FONTE OU LEGENDA}
+  \vspace{0.3cm}
+
+  \begin{verbatim}
+\rotulo{RÓTULO PADRÃO}
+\rotulo[navy]{RÓTULO AZUL}
+\fonte{TEXTO DE FONTE OU LEGENDA}
+\end{verbatim}
+  \vspace{0.1cm}
+  \verb|\rotulo| aceita como argumento opcional qualquer cor da paleta.
+\end{frame}
+
+\begin{frame}[fragile]{Listas, colunas e ênfase}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \rotulo[navy]{LISTA}\par\vspace{3pt}
+      \begin{itemize}
+        \item Primeiro item
+        \item Segundo item
+              \begin{itemize}
+                \item Subitem
+              \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \rotulo[terra]{ENUMERAÇÃO}\par\vspace{3pt}
+      \begin{enumerate}
+        \item Primeiro passo
+        \item Segundo passo
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  Use \texttt{columns[T,onlytextwidth]} para colunas alinhadas ao topo e \verb|\alert{...}| ficaria \alert{assim}.
+\end{frame}
+
+\ato{4}{\(\aleph_4\)}{Personalização}
+
+\begin{frame}[fragile]{Cores}
+  A paleta fica em \texttt{beamercolorthemeatos.sty}. Troque os valores HTML para mudar todo o visual.
+  \vspace{0.2cm}
+  \renewcommand{\arraystretch}{1.2}
+  {\small
+    \begin{tabular}{@{}l@{\hspace{0.8em}}l@{\hspace{2.5em}}l@{\hspace{0.8em}}l@{}}
+      \fcolorbox{hair}{paper}{\rule{0pt}{0.8em}\hspace{1.2em}}     & \texttt{paper}: fundo                  &
+      \fcolorbox{hair}{mute}{\rule{0pt}{0.8em}\hspace{1.2em}}      & \texttt{mute}: texto secundário          \\
+      \fcolorbox{hair}{ink}{\rule{0pt}{0.8em}\hspace{1.2em}}       & \texttt{ink}: texto                    &
+      \fcolorbox{hair}{hair}{\rule{0pt}{0.8em}\hspace{1.2em}}      & \texttt{hair}: fios                      \\
+      \fcolorbox{hair}{navy}{\rule{0pt}{0.8em}\hspace{1.2em}}      & \texttt{navy}: estrutura               &
+      \fcolorbox{hair}{tint}{\rule{0pt}{0.8em}\hspace{1.2em}}      & \texttt{tint}: fundo da definição        \\
+      \fcolorbox{hair}{terra}{\rule{0pt}{0.8em}\hspace{1.2em}}     & \texttt{terra}: destaque               &
+      \fcolorbox{hair}{terratint}{\rule{0pt}{0.8em}\hspace{1.2em}} & \texttt{terratint}: teorema e destaque
+    \end{tabular}}
+  \vspace{0.3cm}
+
+  \begin{verbatim}
+\definecolor{terra}{HTML}{B4472B}
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Fontes e matemática}
+  Edite \texttt{beamerfontthemeatos.sty} para trocar as fontes.
+  \vspace{0.2cm}
+  \begin{verbatim}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.93]
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+\setmathfont{XITS Math}
+\setmathfont{TeX Gyre Pagella Math}[range={\aleph,frak}]
+\setmathfont{Garamond-Math}[range={\in,\notin}]
+\end{verbatim}
+  \vspace{0.1cm}
+  As linhas com \texttt{range} enviam apenas alguns símbolos para outra fonte matemática; remova-as se não precisar delas.
+\end{frame}
+
+\begin{frame}[fragile]{Textos fixos}
+  Os textos escritos pelo template podem ser trocados no preâmbulo, depois de \verb|\usetheme|.
+  \vspace{0.2cm}
+  \begin{verbatim}
+\renewcommand{\rotulodefinicao}{DEFINITION}
+\renewcommand{\rotuloteorema}{THEOREM}
+\renewcommand{\totalatos}{5}
+\end{verbatim}
+  \vspace{0.1cm}
+  O rótulo padrão da caixa \texttt{ideia} se troca pelo argumento opcional: \verb|\begin{ideia}[NOTA]|.
+\end{frame}
+
+\begin{frame}[fragile]{Encerramento e apêndice}
+  \verb|\fechamento| recebe quatro argumentos: pergunta em itálico, resposta em destaque, agradecimento e chamada para perguntas.
+  \vspace{0.2cm}
+  \begin{verbatim}
+\fechamento{Pergunta final?}{Resposta.}{Obrigado.}
+           {Perguntas e comentários?}
+
+\appendix
+\ato{0}{\(\aleph_{\omega}\)}{Referências}
+\end{verbatim}
+  \vspace{0.1cm}
+  Depois de \verb|\appendix|, os quadros de reserva não entram na contagem total do rodapé.
+\end{frame}
+
+\fechamento{O template está pronto para usar?}{Sim.}{Obrigado.}{Perguntas e comentários?}
+
+\appendix
+\ato{0}{\(\aleph_{\omega}\)}{Referências}
+\begin{frame}{Documentação dos pacotes}
+  \footnotesize
+  \setlength{\parskip}{0.4em}
+  TANTAU, T.; WRIGHT, J.; MILETIĆ, V. \emph{The beamer class: user guide}.\par
+  TANTAU, T. \emph{The TikZ and PGF packages: manual}.\par
+  STURM, T. \emph{The tcolorbox package}.\par
+  ROBERTSON, W. \emph{The fontspec package}.\par
+  \emph{The unicode-math package}. Documentação distribuída com o TeX Live.
+\end{frame}
+
+\end{document}
